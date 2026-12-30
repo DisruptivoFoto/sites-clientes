@@ -96,7 +96,7 @@
     <figure class="kezia-b" data-parallax="0.08"><img src="img/kezia-perfil-1096.webp" width="1096" height="1435" loading="lazy" alt="Kezia de perfil, descansando em uma poltrona clara diante do fundo borgonha"></figure>
   </section>
 
-  <section class="sessao" id="sessao">
+  <section class="sessao" data-nasce id="sessao">
     <div class="relogio" aria-hidden="true">
       <svg viewBox="0 0 400 400">
         <g class="ticks"></g>
@@ -106,15 +106,19 @@
       <div class="relogio-num"><span id="minutos">60</span><small>minutos</small></div>
     </div>
     <div class="sessao-texto">
-      <h2 data-palavras>Uma hora só sua.</h2>
+      <h2 data-palavras>Um tempo só seu.</h2>
+      <div class="duracao opcoes" role="group" aria-label="Duração da sessão">
+        <label><input type="radio" name="relogio" value="60" checked><span>1 hora</span></label>
+        <label><input type="radio" name="relogio" value="90"><span>1h30</span></label>
+      </div>
       <dl>
-        <div data-sobe><dt><i class="cor-pes"></i>10 minutos de escalda-pés</dt><dd>Água morna para o corpo entender que pode desacelerar.</dd></div>
-        <div data-sobe><dt><i class="cor-massagem"></i>50 minutos de massagem</dt><dd>Com a técnica escolhida para o que você está sentindo.</dd></div>
+        <div data-sobe><dt><i class="cor-pes"></i><span id="t-pes">10 minutos de escalda-pés</span></dt><dd>Água morna para o corpo entender que pode desacelerar.</dd></div>
+        <div data-sobe><dt><i class="cor-massagem"></i><span id="t-massagem">50 minutos de massagem</span></dt><dd>Com a técnica escolhida para o que você está sentindo.</dd></div>
       </dl>
     </div>
   </section>
 
-  <section class="google">
+  <section class="google" data-nasce>
     <p class="nota" data-sobe><span id="nota">5,0</span></p>
     <div class="google-texto">
       <h2 data-palavras>Nota máxima em 27 avaliações no Google.</h2>
@@ -126,14 +130,14 @@
   <section class="duvidas" id="duvidas">
     <h2 data-palavras>Antes de deitar na maca</h2>
     <div class="perguntas">
-      <details name="faq" open><summary>Quanto tempo dura a massagem?</summary><p>Uma hora no total: 10 minutos de escalda-pés e 50 minutos de massagem. A reflexologia podal leva 50 minutos, 10 de escalda-pés e 40 de massagem nos pés.</p></details>
+      <details name="faq" open><summary>Quanto tempo dura a massagem?</summary><p>Você escolhe entre 1 hora e 1h30. Na sessão de 1 hora são 10 minutos de escalda-pés e 50 minutos de massagem. A reflexologia podal leva 50 minutos, 10 de escalda-pés e 40 de massagem nos pés.</p></details>
       <details name="faq"><summary>O que devo vestir?</summary><p>Biquíni, calcinha e sutiã, bermuda, sunga, cueca ou short curto. Vista o que deixar você mais à vontade.</p></details>
       <details name="faq"><summary>As pedras e as velas queimam?</summary><p>Não. A temperatura fica entre 38° e 39°, agradável ao toque, e é sempre testada antes do procedimento.</p></details>
       <details name="faq"><summary>A ventosa dói? Deixa marca?</summary><p>Não dói. Por causa da sucção, a pele fica marcada por cerca de 7 a 15 dias. Você decide se quer fazer ou não.</p></details>
     </div>
   </section>
 
-  <section class="agendar" id="agendar">
+  <section class="agendar" data-nasce id="agendar">
     <div class="agendar-dentro">
       <div class="agendar-lado">
         <div class="lua-alvo" aria-hidden="true"></div>
@@ -146,6 +150,11 @@
       </div>
       <form id="form" action="https://wa.me/5527998170696" target="_blank">
         <fieldset><legend>O que você procura?</legend><div class="opcoes" id="op-tratamento"></div></fieldset>
+        <fieldset><legend>Duração da sessão</legend><div class="opcoes">
+          <label><input type="radio" name="duracao" value="1 hora"><span>1 hora</span></label>
+          <label><input type="radio" name="duracao" value="1h30"><span>1h30</span></label>
+          <label><input type="radio" name="duracao" value="" checked><span>Decidir com a Kezia</span></label>
+        </div></fieldset>
         <fieldset><legend>Melhor período</legend><div class="opcoes">
           <label><input type="radio" name="periodo" value="de manhã" checked><span>Manhã</span></label>
           <label><input type="radio" name="periodo" value="à tarde"><span>Tarde</span></label>

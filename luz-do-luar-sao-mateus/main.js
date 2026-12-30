@@ -27,19 +27,19 @@ const poeira = calmo ? null : (() => {
   if (!gl) return null;
   const pr = programa(gl, `
     attribute vec4 a; attribute vec2 b;
-    uniform vec2 uRes, uMouse; uniform vec3 uAnel, uCrescente; uniform float uT, uScroll, uAnelF, uCresF, uDpr, uLivre;
+    uniform vec2 uRes, uMouse; uniform vec3 uAnel, uCrescente; uniform float uT, uScroll, uAnelF, uCresF, uDpr, uLivre, uEsp, uPulso;
     varying float vA, vB;
     void main(){
       float z = mix(.35, 1.5, a.z * a.z);
-      vec2 w = a.xy + vec2(sin(uT*.05 + a.w*6.28)*.03, -uT*.006*z - uScroll*.35*z);
+      vec2 w = a.xy + vec2(sin(uT*.05 + a.w*6.28)*.03, -uT*.006*z - uScroll*.5*z);
       vec2 pos = (fract(w) * 1.16 - .08) * uRes;
       float ang = a.w*6.2832 + uT*.035*(b.x-.3);
-      float jr = 1.012 + pow(b.x, 5.)*.42 + .012*sin(uT*.7 + a.x*30.);
+      float jr = 1.012 + pow(b.x, 4.)*uEsp + uPulso*b.x*b.x*.75 + sin(ang*3. + uT*.9)*uEsp*.05 + .012*sin(uT*.7 + a.x*30.);
       vec2 anel = uAnel.xy + vec2(cos(ang), sin(ang)) * uAnel.z * jr;
       float th = mix(1.108, 5.175, a.w), ph = mix(1.464, 4.819, a.w);
       vec2 o = vec2(cos(th), sin(th)), i = vec2(.35 + .9*cos(ph), .9*sin(ph));
       vec2 cres = uCrescente.xy + (mix(o, i, b.x) + .012*vec2(sin(uT+a.x*40.), cos(uT*.8+a.y*40.))) * uCrescente.z;
-      float solta = step(b.y, .3);
+      float solta = step(b.y, .22);
       float fa = uAnelF * (1. - solta), fc = smoothstep(b.x*.35, .65 + b.x*.35, uCresF) * (1. - solta);
       pos = mix(pos, anel, fa); pos = mix(pos, cres, fc);
       vec2 d = pos - uMouse; pos += normalize(d + .001) * exp(-dot(d,d)/16000.) * 46. * z;
@@ -47,7 +47,7 @@ const poeira = calmo ? null : (() => {
       float tam = mix(1.4 + pow(a.z, 6.)*9., 1.3 + b.y*1.9, forma);
       vB = smoothstep(4., 9., tam);
       vA = mix(.62, .2, vB) * (.55 + .45*sin(uT*(.6+b.y) + a.x*50.));
-      vA *= mix(uLivre, 1., forma);
+      vA *= mix(uLivre, 1., forma) * mix(1., .6, fc);
       gl_Position = vec4(pos/uRes*vec2(2.,-2.) + vec2(-1.,1.), 0., 1.);
       gl_PointSize = tam * uDpr * 1.5;
     }`, `
@@ -62,7 +62,7 @@ const poeira = calmo ? null : (() => {
   function tamanho() {
     dpr = Math.min(devicePixelRatio || 1, movel ? 1.5 : 1.75);
     cv.width = vw * dpr; cv.height = vh * dpr; gl.viewport(0, 0, cv.width, cv.height);
-    const novo = movel ? 1300 : 3600;
+    const novo = movel ? 2600 : 8500;
     if (novo !== n) {
       n = novo; const d = new Float32Array(n * 6).map(() => Math.random());
       gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW);
@@ -78,7 +78,7 @@ const poeira = calmo ? null : (() => {
     gl.uniform3f(pr.u('uAnel'), ...e.anel); gl.uniform3f(pr.u('uCrescente'), ...e.cres);
     gl.uniform1f(pr.u('uT'), e.t); gl.uniform1f(pr.u('uScroll'), e.y / vh);
     gl.uniform1f(pr.u('uAnelF'), e.anelF); gl.uniform1f(pr.u('uCresF'), e.cresF);
-    gl.uniform1f(pr.u('uDpr'), dpr); gl.uniform1f(pr.u('uLivre'), e.livre); gl.uniform1f(pr.u('uNoite'), e.noite);
+    gl.uniform1f(pr.u('uDpr'), dpr); gl.uniform1f(pr.u('uLivre'), e.livre); gl.uniform1f(pr.u('uEsp'), e.esp); gl.uniform1f(pr.u('uPulso'), e.pulso); gl.uniform1f(pr.u('uNoite'), e.noite);
     gl.drawArrays(gl.POINTS, 0, n);
   } };
 })();
@@ -164,14 +164,24 @@ $('.luas27').innerHTML = Array.from({ length: 27 }, (_, i) => `<i style="--i:${i
 
 /* ---------- WhatsApp ---------- */
 const form = $('#form');
+let pulso = 0;
 const mensagem = () => {
-  const d = new FormData(form), t = d.get('tratamento'), p = d.get('periodo');
-  return t ? `Olá, Kezia! Gostaria de agendar: ${t}. Posso ir ${p}.` : `Olá, Kezia! Gostaria de agendar um horário e preciso de ajuda para escolher o tratamento. Posso ir ${p}.`;
+  const d = new FormData(form), t = d.get('tratamento'), p = d.get('periodo'), h = d.get('duracao'), s = h ? `, sessão de ${h}` : '';
+  return t ? `Olá, Kezia! Gostaria de agendar: ${t}${s}. Posso ir ${p}.` : `Olá, Kezia! Gostaria de agendar ${h ? `uma sessão de ${h}` : "um horário"} e preciso de ajuda para escolher o tratamento. Posso ir ${p}.`;
 };
 const atualiza = () => { $('#previa').textContent = mensagem(); };
 form.addEventListener('change', atualiza); atualiza();
 form.addEventListener('submit', e => { e.preventDefault(); open('https://wa.me/5527998170696?text=' + encodeURIComponent(mensagem()), '_blank', 'noopener'); });
 $('.fases-cta').addEventListener('click', () => { const r = $$('input[name=tratamento]')[ativa]; if (r) { r.checked = true; atualiza(); } });
+
+/* ---------- Duração da sessão ---------- */
+let total = 60, totalVis = 60;
+$$('input[name=relogio]').forEach(r => r.addEventListener('change', () => {
+  total = +r.value; pulso = 1;
+  $('#t-pes').textContent = total === 60 ? '10 minutos de escalda-pés' : 'Escalda-pés para começar';
+  $('#t-massagem').textContent = total === 60 ? '50 minutos de massagem' : 'Mais tempo de massagem';
+  $(`input[name=duracao][value="${total === 60 ? '1 hora' : '1h30'}"]`).checked = true; atualiza();
+}));
 
 /* ---------- Revelar ---------- */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
@@ -181,8 +191,9 @@ $$('[data-sobe],[data-palavras],.luas27').forEach(e => io.observe(e));
 const hero = $('.hero'), portal = $('.portal'), foto = $('.portal img'), sombra = $('.portal-sombra'), missao = $('.missao'), apoio = $('.hero-apoio');
 const fases = $('.fases'), sessao = $('.sessao'), agendar = $('.agendar'), alvo = $('.lua-alvo'), topo = $('.topo'), relogio = $('.relogio'), num = $('#minutos');
 const paral = $$('[data-parallax]').map(el => ({ el, img: $('img', el), k: +el.dataset.parallax }));
+const nascem = $$('[data-nasce]'), luaCv = $('#lua'); let fundoAtual = '';
 const RAZ = 3485 / 2400;
-let y = scrollY, yAnt = scrollY, ativa = -1, inicio = 0, noite = 0, mx = -9999, my = -9999, cx = 0, cy = 0, ix = 0, iy = 0, ultMin = -1, h1Topo = 400;
+let y = scrollY, yAnt = scrollY, ativa = -1, inicio = 0, noite = 0, mx = -9999, my = -9999, cx = 0, cy = 0, ix = 0, iy = 0, ultMin = '', foco = 0, focoF = 0, sx = 0, sy2 = 0, h1Topo = 400;
 
 function mede() {
   vw = document.documentElement.clientWidth; vh = $('.hero-palco').clientHeight || innerHeight; movel = vw < 800; h1Topo = $('h1').offsetTop;
@@ -200,6 +211,7 @@ function cenaHero(p, intro) {
   const x1 = Math.max(0, c[0] - R), x2 = Math.min(vw, c[0] + R), y1 = Math.max(0, c[1] - R), y2 = Math.min(vh, c[1] + R);
   s = Math.max(s, (x2 - x1) / W, (y2 - y1) / H);
   let tx = lerp(C0[0] - .52 * W * s, (vw - W) / 2, e), ty = lerp(C0[1] - .335 * H * s, clamp(vh * (movel ? .3 : .4) - .22 * H, vh - H, 0), e);
+  const sol = 1 - e; tx += sx * 26 * sol; ty += sy2 * 18 * sol;
   tx = clamp(tx, x2 - W * s, x1); ty = clamp(ty, y2 - H * s, y1);
   portal.style.clipPath = `circle(${R.toFixed(1)}px at ${c[0].toFixed(1)}px ${c[1].toFixed(1)}px)`;
   foto.style.transform = `translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) scale(${s.toFixed(4)})`;
@@ -220,6 +232,7 @@ function cenaFases(t, vis) {
   const pr = clamp((y - fases.offsetTop) / (fases.offsetHeight - vh)) * 8, i = Math.min(7, Math.floor(pr)), fr = pr - i;
   const pos = Math.min(7, i + (i < 7 ? suave(.6, 1, fr) : 0)), at = Math.min(7, Math.round(pos));
   if (at !== ativa) {
+    if (ativa >= 0 && vis) pulso = 1;
     ativa = at;
     itens.forEach((li, k) => { li.classList.toggle('ativa', k === at); li.classList.toggle('saiu', k < at); });
     [...nav.children].forEach((b, k) => b.setAttribute('aria-current', k === at));
@@ -238,25 +251,46 @@ function quadro(ms) {
   cenaFases(t, fVis);
 
   // relógio da sessão
-  const rr = relogio.getBoundingClientRect(), pm = calmo ? 1 : clamp((vh * .92 - rr.top) / (vh * .55 + rr.height * .25)), min = Math.round(pm * 60);
+  const rr = relogio.getBoundingClientRect(), pm = calmo ? 1 : clamp((vh * .8 - rr.top) / (vh * .4 + rr.height * .25));
+  totalVis = calmo || Math.abs(total - totalVis) < .3 ? total : lerp(totalVis, total, .09);
+  const min = (pm * totalVis).toFixed(1);
   if (min !== ultMin) {
-    ultMin = min; num.textContent = min; const v = pm * 60;
-    relogio.style.setProperty('--a', clamp(v, 0, 9.6)); relogio.style.setProperty('--b', clamp(v - 10, 0, 49.6));
+    ultMin = min; num.textContent = Math.round(min); const v = pm * 60, pes = 600 / totalVis;
+    relogio.style.setProperty('--a', clamp(v, 0, pes - .4)); relogio.style.setProperty('--b', clamp(v - pes, 0, 59.6 - pes)); relogio.style.setProperty('--o', -pes);
   }
-  if (!calmo) for (const p of paral) { const r = p.el.getBoundingClientRect(); if (r.bottom > -100 && r.top < vh + 100) p.el.style.transform = `translate3d(0,${((r.top + r.height / 2 - vh / 2) * p.k * (movel ? .3 : 1)).toFixed(1)}px,0)`; }
+  if (!calmo) for (const p of paral) { const r = p.el.getBoundingClientRect(); if (r.bottom > -100 && r.top < vh + 100) p.el.style.transform = `translate3d(0,${((r.top + r.height / 2 - vh / 2) * p.k * (movel ? .3 : 1)).toFixed(1)}px,0) scale(${p.k > 0 ? lerp(.35, 1, suave(0, .55, (vh - r.top - (r.height - p.el.offsetHeight) / 2) / vh)).toFixed(3) : 1})`; }
 
-  // a noite chega como uma lua que nasce
-  const ar = agendar.getBoundingClientRect(), pa = calmo ? 1 : clamp((vh - ar.top) / (vh * .9));
-  const raio = Math.min(vh, vw) * .28 * Math.pow(140, pa);
-  agendar.style.clipPath = pa >= 1 ? '' : `circle(${raio}px at 50% ${raio}px)`;
-  const escuro = (ph > .5 && sy < fTop - 60) || ar.top < 60;
+  // cada seção marcada nasce como uma lua que sobe e inunda a tela
+  const tops = nascem.map(el => {
+    const top = el.getBoundingClientRect().top;
+    if (!calmo) {
+      const pa = clamp((vh - top) / (vh * .9)), raio = Math.min(vh, vw) * .28 * Math.pow(140, pa);
+      el.style.clipPath = pa >= 1 || pa <= 0 ? '' : `circle(${raio.toFixed(0)}px at 50% ${raio.toFixed(0)}px)`;
+    }
+    return top;
+  });
+  const [tS, tG, tA] = tops, fundo = tS < vh * .08 && tG > vh * .08 ? '#5A0F1C' : '';
+  if (fundo !== fundoAtual) { document.body.style.backgroundColor = fundo; fundoAtual = fundo; }
+  const escuro = (ph > .5 && sy < fTop - 60) || (tS < 40 && tG > 40) || tA < 40;
   topo.classList.toggle('escuro', escuro);
   if (Math.abs(sy - yAnt) > 6) { topo.classList.toggle('some', sy > yAnt && sy > 200); yAnt = sy; }
 
+  sx = lerp(sx, mx > -999 ? mx / vw - .5 : 0, .06); sy2 = lerp(sy2, mx > -999 ? my / vh - .5 : 0, .06);
+  pulso *= .955;
   if (poeira) {
-    const q = alvo.getBoundingClientRect(), cres = suave(.55, 1, (vh - ar.top) / vh);
-    noite = lerp(noite, (ph > .45 && sy < fTop - vh * .6) || ar.top < vh * .45 ? 1 : 0, .06);
-    poeira.desenha({ t, y, mx, my, anel: h.anel, anelF: h.anelF, cres: [q.left, q.top, movel ? vw * .26 : Math.min(vw * .24, vh * .42)], cresF: cres, noite, livre: lerp(lerp(.6, .2, suave(hh - vh * .8, hh, y)), .6, noite) });
+    // a poeira viaja: lua da capa, lua das fases, relógio, crescente final
+    const circulo = id => {
+      if (!id) return { c: h.anel, f: h.anelF, e: .42 };
+      const r = id === 1 ? luaCv.getBoundingClientRect() : rr, cy0 = r.top + r.height / 2;
+      return { c: [r.left + r.width / 2, cy0, r.width / 2], f: suave(0, .45, 1.05 - Math.abs(cy0 - vh / 2) / (vh * .7)), e: movel ? .16 : .24 };
+    };
+    const quer = h.anelF > .02 ? 0 : fVis ? 1 : 2;
+    if (quer !== foco && focoF < .03) foco = quer;
+    const anel = circulo(foco);
+    focoF = lerp(focoF, quer === foco ? anel.f : 0, foco ? .055 : .2);
+    const q = alvo.getBoundingClientRect(), cres = suave(.55, 1, (vh - tA) / vh);
+    noite = lerp(noite, (ph > .45 && sy < fTop - vh * .6) || (tS < vh * .4 && tG > vh * .5) || tA < vh * .45 ? 1 : 0, .07);
+    poeira.desenha({ t, y, mx, my, anel: anel.c, anelF: focoF, esp: anel.e, pulso, cres: [q.left, q.top, movel ? vw * .26 : Math.min(vw * .24, vh * .42)], cresF: cres, noite, livre: lerp(lerp(.6, .17, suave(hh - vh * .8, hh, y)), .45, noite) });
   }
   if (cursorOk) { cx = lerp(cx, mx, .2); cy = lerp(cy, my, .2); cursor.style.transform = `translate3d(${cx}px,${cy}px,0)`; }
   requestAnimationFrame(quadro);

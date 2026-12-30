@@ -97,7 +97,7 @@ h1 .letra{display:inline-block;will-change:transform}
 .js [data-palavras].visto .p>i{transform:none}
 
 /* kezia */
-.kezia{position:relative;padding:clamp(100px,16vw,220px) var(--margem) clamp(80px,8vw,120px);display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:center}
+.kezia{position:relative;background:var(--marfim);padding:clamp(100px,16vw,220px) var(--margem) clamp(80px,8vw,120px);display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:center}
 .kezia figure{overflow:hidden}
 .kezia-a{grid-column:1/6;grid-row:1;border-radius:999px 999px 0 0}
 .kezia-a img{width:100%;scale:1.04}
@@ -109,23 +109,26 @@ h1 .letra{display:inline-block;will-change:transform}
 .kezia-b img{width:100%;height:100%;object-fit:cover;object-position:30% 45%;scale:1.12}
 
 /* sessao */
-.sessao{padding:40px var(--margem) clamp(110px,15vw,210px);display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(40px,8vw,130px);align-items:center}
+.sessao{background:var(--borgonha);color:var(--claro);min-height:100svh;padding:clamp(110px,12vw,170px) var(--margem);display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(40px,8vw,130px);align-items:center}
 .relogio{position:relative;max-width:560px;width:100%;justify-self:center}
 .relogio svg{width:100%;transform:rotate(-90deg)}
 .arco{fill:none;stroke-width:26}
-.arco-pes{stroke:var(--ouro);stroke-dasharray:var(--a,9.6) 60}
-.arco-massagem{stroke:var(--borgonha);stroke-dasharray:var(--b,49.6) 60;stroke-dashoffset:-10}
-.ticks line{stroke:var(--ouro);stroke-width:1;opacity:.55}
+.arco-pes{stroke:var(--luz);stroke-dasharray:var(--a,9.6) 60}
+.arco-massagem{stroke:var(--claro);stroke-dasharray:var(--b,49.6) 60;stroke-dashoffset:var(--o,-10)}
+.ticks line{stroke:var(--luz);stroke-width:1;opacity:.55}
 .relogio-num{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:400 clamp(4.5rem,10vw,9rem)/.9 var(--display);font-variant-numeric:tabular-nums}
-.relogio-num small{font:400 1.05rem/1.5 var(--texto);color:var(--tinta-2)}
+.relogio-num small{font:400 1.05rem/1.5 var(--texto);color:#EBD9C3}
+.duracao{margin-top:32px}
+.sessao .opcoes span{border-color:#a8686a}
+.sessao :focus-visible{outline-color:var(--luz)}
 .sessao dl{margin-top:44px;display:grid;gap:30px}
 .sessao dt{font:400 1.65rem/1.2 var(--display);display:flex;align-items:center;gap:14px}
 .sessao dt i{width:16px;height:16px;border-radius:50%;flex:none}
-.cor-pes{background:var(--ouro)}.cor-massagem{background:var(--borgonha)}
-.sessao dd{margin:8px 0 0 30px;color:var(--tinta-2);max-width:40ch}
+.cor-pes{background:var(--luz)}.cor-massagem{background:var(--claro)}
+.sessao dd{margin:8px 0 0 30px;color:#EBD9C3;max-width:40ch}
 
 /* google */
-.google{background:var(--claro);padding:clamp(80px,11vw,160px) var(--margem);display:grid;grid-template-columns:auto 1fr;gap:clamp(32px,7vw,110px);align-items:center}
+.google{background:var(--claro);min-height:88svh;padding:clamp(80px,11vw,160px) var(--margem);display:grid;grid-template-columns:auto 1fr;gap:clamp(32px,7vw,110px);align-items:center}
 .nota{font:400 clamp(9rem,25vw,25rem)/.72 var(--display);letter-spacing:-.06em;color:var(--ouro);padding:.08em .06em .1em 0;font-variant-numeric:lining-nums}
 .google h2{font-size:clamp(2.2rem,4.9vw,4.9rem);max-width:13ch}
 .luas27{display:grid;grid-template-columns:repeat(9,1fr);gap:clamp(10px,1.2vw,18px);max-width:560px;margin:40px 0 24px}
@@ -134,7 +137,7 @@ h1 .letra{display:inline-block;will-change:transform}
 .js .luas27.visto i{box-shadow:inset 90px 0 0 0 var(--ouro)}
 
 /* duvidas */
-.duvidas{padding:clamp(100px,14vw,200px) var(--margem);display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(40px,7vw,110px);align-items:start}
+.duvidas{background:var(--marfim);padding:clamp(100px,14vw,200px) var(--margem);display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(40px,7vw,110px);align-items:start}
 .perguntas{border-top:1px solid var(--areia)}
 details{border-bottom:1px solid var(--areia);interpolate-size:allow-keywords}
 summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0;font:400 clamp(1.4rem,2.1vw,1.95rem)/1.2 var(--display)}
