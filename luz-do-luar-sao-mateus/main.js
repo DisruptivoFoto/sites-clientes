@@ -36,18 +36,20 @@ const poeira = calmo ? null : (() => {
       float ang = a.w*6.2832 + uT*.035*(b.x-.3);
       float jr = 1.012 + pow(b.x, 4.)*uEsp + uPulso*b.x*b.x*.75 + sin(ang*3. + uT*.9)*uEsp*.05 + .012*sin(uT*.7 + a.x*30.);
       vec2 anel = uAnel.xy + vec2(cos(ang), sin(ang)) * uAnel.z * jr;
-      float th = mix(1.108, 5.175, a.w), ph = mix(1.464, 4.819, a.w);
-      vec2 o = vec2(cos(th), sin(th)), i = vec2(.35 + .9*cos(ph), .9*sin(ph));
-      vec2 cres = uCrescente.xy + (mix(o, i, b.x) + .012*vec2(sin(uT+a.x*40.), cos(uT*.8+a.y*40.))) * uCrescente.z;
+      float th = mix(1.0656, 5.2176, a.w), ph = mix(1.2570, 5.0262, a.w);
+      // contorno nítido: metade na borda externa, parte na interna, o resto preenche
+      float k = b.x < .5 ? .4*b.x*b.x : (b.x < .7 ? 1. - (b.x-.5)*.3 : (b.x-.7)/.3);
+      vec2 o = vec2(cos(th), sin(th)), i = vec2(.2 + .92*cos(ph), .92*sin(ph));
+      vec2 cres = uCrescente.xy + (mix(o, i, k) + .004*vec2(sin(uT+a.x*40.), cos(uT*.8+a.y*40.))) * uCrescente.z;
       float solta = step(b.y, .22);
       float fa = uAnelF * (1. - solta), fc = smoothstep(b.x*.35, .65 + b.x*.35, uCresF) * (1. - solta);
       pos = mix(pos, anel, fa); pos = mix(pos, cres, fc);
       vec2 d = pos - uMouse; pos += normalize(d + .001) * exp(-dot(d,d)/16000.) * 46. * z;
       float forma = max(fa, fc);
-      float tam = mix(1.4 + pow(a.z, 6.)*9., 1.3 + b.y*1.9, forma);
+      float tam = mix(1.4 + pow(a.z, 6.)*9., 1.3 + b.y*mix(1.9, 1.1, fc), forma);
       vB = smoothstep(4., 9., tam);
       vA = mix(.62, .2, vB) * (.55 + .45*sin(uT*(.6+b.y) + a.x*50.));
-      vA *= mix(uLivre, 1., forma) * mix(1., .6, fc);
+      vA *= mix(uLivre, 1., forma) * mix(1., b.x < .7 ? 1.35 : 1.15, fc);
       gl_Position = vec4(pos/uRes*vec2(2.,-2.) + vec2(-1.,1.), 0., 1.);
       gl_PointSize = tam * uDpr * 1.5;
     }`, `
@@ -290,7 +292,7 @@ function quadro(ms) {
     focoF = lerp(focoF, quer === foco ? anel.f : 0, foco ? .055 : .2);
     const q = alvo.getBoundingClientRect(), cres = suave(.55, 1, (vh - tA) / vh);
     noite = lerp(noite, (ph > .45 && sy < fTop - vh * .6) || (tS < vh * .4 && tG > vh * .5) || tA < vh * .45 ? 1 : 0, .07);
-    poeira.desenha({ t, y, mx, my, anel: anel.c, anelF: focoF, esp: anel.e, pulso, cres: [q.left, q.top, movel ? vw * .26 : Math.min(vw * .24, vh * .42)], cresF: cres, noite, livre: lerp(lerp(.6, .17, suave(hh - vh * .8, hh, y)), .45, noite) });
+    poeira.desenha({ t, y, mx, my, anel: anel.c, anelF: focoF, esp: anel.e, pulso, cres: [q.left, q.top, movel ? vw * .26 : Math.min(vw * .24, vh * .42)], cresF: cres, noite, livre: lerp(lerp(.6, .17, suave(hh - vh * .8, hh, y)), lerp(.45, .22, cres), noite) });
   }
   if (cursorOk) { cx = lerp(cx, mx, .2); cy = lerp(cy, my, .2); cursor.style.transform = `translate3d(${cx}px,${cy}px,0)`; }
   requestAnimationFrame(quadro);

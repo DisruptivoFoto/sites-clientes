@@ -151,8 +151,8 @@ details[open]::details-content{height:auto}
 /* agendar */
 .agendar{position:relative;background:var(--noite);color:var(--claro);min-height:100svh;display:flex;flex-direction:column}
 .agendar-dentro{flex:1;display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(40px,7vw,120px);align-items:center;padding:clamp(110px,13vw,190px) var(--margem) 70px}
-.agendar-lado{position:relative;padding:40px 0}
-.lua-alvo{position:absolute;left:44%;top:50%;width:0;height:0}
+.agendar-lado{--r:min(24vw,42svh);position:relative;padding:40px 0 40px calc(var(--r)*.55)}
+.lua-alvo{position:absolute;left:var(--r);top:50%;width:0;height:0}
 .agendar h2{font-size:clamp(3rem,6.6vw,6.6rem);max-width:8ch}
 address{font-style:normal;margin-top:40px;display:grid;gap:6px;justify-items:start}
 address a{text-decoration:none;padding:6px 0;color:#EBD9C3}
@@ -205,6 +205,7 @@ footer .credito{color:var(--luz);text-decoration:underline;text-underline-offset
   .sessao,.google,.duvidas,.agendar-dentro{grid-template-columns:minmax(0,1fr)}
   .relogio{max-width:340px}
   .agendar-dentro{padding-bottom:40px}
+  .agendar-lado{padding-left:0}
   .lua-alvo{left:84%;top:25%}
   details p{padding-right:12px}
 }
