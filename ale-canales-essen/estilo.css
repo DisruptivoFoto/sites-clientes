@@ -1,0 +1,121 @@
+:root { --capri: #0f8f92; --petroleo: #08474b; --hondo: #052f32; --yema: #ffc837; --rosa: #f7c9d8; --mantel: #e9f5f3; --salvia: #d9d6b9; --tinta: #0a3437; --papel: #fff;
+  --titulo: 'Truculenta', 'Arial Narrow', sans-serif; --texto: 'Asap', system-ui, sans-serif; --lado: clamp(20px, 5vw, 80px); }
+*, ::before, ::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 67px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 400 1.0625rem/1.55 var(--texto); color: var(--tinta); background: var(--papel); overflow-x: hidden; }
+h1, h2, h3, p, ul, fieldset { margin: 0; padding: 0; border: 0; } ul { list-style: none; }
+h1, h2, h3 { font-family: var(--titulo); font-weight: 800; line-height: .95; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font-size: clamp(2.3rem, 4.6vw, 4rem); }
+a { color: inherit; text-underline-offset: .2em; } button, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--foco, var(--petroleo)); outline-offset: 3px; }
+.saltar { position: absolute; left: -999px; } .saltar:focus { left: 12px; top: 12px; z-index: 20; background: var(--yema); padding: 10px 16px; }
+
+.boton { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 12px 26px; border: 0; border-radius: 27px; background: var(--yema); color: #2f2300; font-weight: 700; text-decoration: none; text-align: center; cursor: pointer; transition: background .15s, transform .15s; }
+.wa { flex: none; width: 1.3em; height: 1.3em; margin-right: .5em; }
+.boton:hover { background: #ffd666; } .boton:active { transform: translateY(2px); }
+.boton-chico { min-height: 44px; padding: 8px 20px; white-space: nowrap; } .boton-oscuro { background: var(--petroleo); color: #fff; } .boton-oscuro:hover { background: var(--hondo); }
+.enlace { background: none; border: 0; padding: 12px 0; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; cursor: pointer; }
+.acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; }
+
+.cabecera { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 28px; min-height: 68px; padding: 10px var(--lado); background: #fff; }
+.marca { display: flex; align-items: center; margin-right: auto; text-decoration: none; white-space: nowrap; } .marca strong { display: block; font: 800 1.6rem/1 var(--titulo); } .marca small { display: block; margin-top: 3px; font-size: .84rem; line-height: 1.15; }
+.marca-essen { margin-left: 18px; padding-left: 18px; border-left: 2px solid var(--capri); font: 900 2.9rem/.95 var(--titulo); color: var(--capri); }
+.cabecera nav { display: flex; gap: 26px; } .cabecera nav a { text-decoration: none; font-weight: 500; padding: 10px 0; } .cabecera nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+
+.mesa { display: grid; grid-template-columns: minmax(400px, 41%) 1fr; height: calc(100svh - 68px); min-height: 640px; max-height: 980px; background: var(--petroleo); color: #fff; --foco: var(--yema); }
+.mesa-texto { display: flex; flex-direction: column; justify-content: center; padding: 28px clamp(24px, 3vw, 56px) 28px var(--lado); }
+h1 { font-size: clamp(2.9rem, 6.9vw, 7rem); line-height: .86; }
+.contador { display: flex; align-items: center; gap: 14px; margin: 26px 0 20px; }
+.contador button { width: 60px; height: 60px; border-radius: 50%; border: 0; background: var(--capri); color: #fff; font: 700 2rem/1 var(--texto); cursor: pointer; transition: background .15s; }
+.contador button:hover { background: #17a9ac; } .contador button:disabled { opacity: .35; cursor: default; }
+.contador output { min-width: 1.35em; text-align: center; font: 900 clamp(4.4rem, 7vw, 6.4rem)/.8 var(--titulo); color: var(--yema); font-variant-numeric: tabular-nums; }
+.respuesta { min-height: 8.6em; } .respuesta h2 { font-size: clamp(1.7rem, 2.4vw, 2.4rem); margin-bottom: 10px; } .respuesta p { max-width: 40ch; }
+.presenta { margin-top: 24px; max-width: 42ch; color: #c5e2e0; font-size: 1rem; }
+.mesa-dibujo { position: relative; overflow: hidden; background: #b9dedb; } #mesa { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cinta-txt { font: 700 2.3px var(--texto); fill: #2f2300; }
+.tapa { cursor: pointer; transform: translate(6.8px, -6.2px) rotate(20deg); transition: transform .5s cubic-bezier(.2, .8, .2, 1); } .tapa.puesta { transform: none; }
+.tapa:focus { outline: none; } .tapa:focus-visible { filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px var(--yema)); }
+
+.pedido { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(32px, 6vw, 100px); align-items: start; padding: clamp(64px, 9vw, 130px) var(--lado); }
+.bajada { margin: 18px 0 0; max-width: 48ch; font-size: 1.15rem; }
+fieldset { margin-top: 34px; min-width: 0; } legend, .campo { font-weight: 700; padding: 0; } legend { margin-bottom: 12px; }
+.opciones { display: flex; flex-wrap: wrap; gap: 10px; } .opciones label, .colores label, .fuego-opciones label { position: relative; cursor: pointer; }
+.opciones input, .colores input, .fuego-opciones input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.opciones span { display: block; padding: 11px 18px; border-radius: 8px; background: var(--mantel); font-weight: 500; transition: background .15s; }
+.opciones label:hover span { background: #d2ebe8; } .opciones input:checked + span { background: var(--petroleo); color: #fff; }
+.opciones input:focus-visible + span, .colores input:focus-visible + span, .fuego-opciones input:focus-visible + span { outline: 3px solid var(--foco, var(--capri)); outline-offset: 3px; }
+.campo { display: block; margin-top: 34px; } .campo small { font-weight: 400; font-size: .92rem; }
+.campo input { display: block; width: 100%; max-width: 380px; margin-top: 12px; padding: 13px 16px; border: 2px solid var(--capri); border-radius: 8px; background: #fff; }
+
+/* Comanda con copia rosa abajo, como los talonarios de cocina */
+.talonario { position: sticky; top: 100px; background: var(--rosa); transform: rotate(1.6deg); margin-right: 10px; }
+.comanda { padding: 34px 32px 32px; background: #fff1c4; transform: rotate(-2.6deg) translate(-8px, -8px); box-shadow: 0 10px 26px -12px #052f3266; }
+.comanda h3 { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; font-size: 2.3rem; padding-bottom: 14px; border-bottom: 2px solid var(--tinta); } .comanda h3 span { font: 600 1rem var(--texto); letter-spacing: 0; }
+.comanda li { padding: 13px 0; border-bottom: 1px solid #d9b95a; } .comanda li b { display: block; font-size: 1.12rem; } .comanda li span { font-size: .98rem; }
+.c-aviso { margin-top: 16px; padding: 12px 14px; background: #fffaf0; font-size: .98rem; } .c-pie { margin: 16px 0 22px; } .comanda .boton { width: 100%; }
+
+.alacena { padding: clamp(60px, 8vw, 110px) 0 48px; background: var(--fondo, #d3ecea); transition: background .4s; }
+.alacena-cab, .colores, .linea-nota, .letra-chica { padding-inline: var(--lado); } .alacena-cab p { margin-top: 16px; font-size: 1.15rem; max-width: 50ch; } .alacena h2 { max-width: 14em; }
+.colores { display: flex; flex-wrap: wrap; gap: 10px 12px; margin-top: 30px; }
+.colores span { display: flex; align-items: center; gap: 10px; padding: 9px 20px 9px 10px; border-radius: 26px; background: #ffffff8c; font-weight: 600; } .colores span::before { content: ''; width: 30px; height: 30px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 2px #ffffff73; }
+.colores input:checked + span { background: #fff; box-shadow: 0 0 0 3px var(--tinta); }
+.linea-nota { margin-top: 18px; min-height: 1.6em; }
+.estante { overflow-x: auto; scrollbar-width: thin; scrollbar-color: #0a343766 transparent; padding: 24px 0 18px; } .estante ul { display: flex; align-items: flex-end; width: max-content; min-width: 100%; justify-content: space-between; padding-inline: calc(var(--lado) - 10px); --cm: clamp(5.2px, calc((100vw - 2 * var(--lado) - 95px) / 225), 8px); }
+.estante li { flex: none; padding: 0 6px; } .estante svg { display: block; width: calc(var(--w) * var(--cm)); overflow: visible; margin-inline: auto; }
+.estante li div { position: relative; padding: 26px 4px 0; max-width: calc(var(--w) * var(--cm)); margin-inline: auto; text-align: center; } .estante ul { position: relative; }
+.estante li div::before { content: ''; position: absolute; z-index: 0; top: 0; left: -100vw; right: -100vw; height: 12px; background: #b8824f; box-shadow: inset 0 3px #d3a06c; } .estante ul { overflow: hidden; }
+.estante b { display: block; font: 800 1.75rem/1 var(--titulo); margin-bottom: 5px; } .estante li span { font-size: .93rem; line-height: 1.35; display: block; }
+.estante svg { position: relative; z-index: 1; } .falta path { fill: none; stroke: var(--tinta); stroke-width: .25; stroke-dasharray: .9 .8; opacity: .55; }
+.letra-chica { font-size: .9rem; margin-top: 8px; max-width: 90ch; }
+
+.fuegos { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 100px); align-items: center; padding: clamp(64px, 9vw, 130px) var(--lado); background: var(--hondo); color: #e6f4f3; --foco: var(--yema); }
+.fuegos-texto > p { margin-top: 20px; max-width: 52ch; font-size: 1.12rem; }
+.perillero { display: flex; align-items: center; gap: 30px; margin-top: 38px; }
+.perilla { flex: none; width: 128px; height: 128px; border-radius: 50%; background: radial-gradient(circle at 38% 30%, #fff, #cfdadb 55%, #93a6a8); box-shadow: 0 10px 22px #0008, 0 0 0 10px #0b4144; cursor: pointer; transform: rotate(var(--giro, 0deg)); transition: transform .45s cubic-bezier(.3, 1.3, .5, 1); }
+.perilla i { display: block; width: 10px; height: 46px; margin: 10px auto 0; border-radius: 5px; background: var(--capri); }
+.fuego-opciones { display: grid; gap: 4px; } .fuego-opciones span { display: block; padding: 7px 16px; border-radius: 8px; font: 700 1.6rem/1.1 var(--titulo); color: #a8cbca; } .fuego-opciones label:hover span { color: #fff; } .fuego-opciones input:checked + span { background: var(--yema); color: #2f2300; }
+.hornalla svg { width: 100%; max-height: 380px; display: block; margin-bottom: 22px; } .hornalla > div { min-height: 11.5em; } .hornalla p { font-size: 1.2rem; font-weight: 600; margin-bottom: 12px; color: #fff; }
+.hornalla li { padding: 7px 0; border-top: 1px solid #1d5a5d; }
+.llama { transform-box: fill-box; transform-origin: 50% 100%; animation: llama .7s ease-in-out infinite alternate; } @keyframes llama { from { transform: scaleY(.93); } to { transform: scaleY(1.03) skewX(1.5deg); } }
+
+.receta { display: grid; grid-template-columns: .8fr 1.2fr; gap: 44px clamp(28px, 6vw, 100px); padding: clamp(64px, 9vw, 120px) var(--lado); background: var(--rosa); color: #4b1226; --foco: #4b1226; }
+.receta-cab { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; } .receta-cab p { margin: 18px 0 8px; font-size: 1.15rem; max-width: 48ch; }
+#plato { width: clamp(200px, 25vw, 340px); overflow: visible; } .receta h3 { font-size: 1.9rem; margin-bottom: 14px; }
+.receta-ingredientes li { padding: 8px 0; border-bottom: 1px solid #d98fa8; }
+.receta ol { margin: 0; padding: 0; list-style: none; counter-reset: paso; } .receta ol li { counter-increment: paso; display: grid; grid-template-columns: 2.6rem 1fr; padding: 8px 0 14px; max-width: 62ch; font-size: 1.1rem; } .receta ol li::before { content: counter(paso); font: 800 2.1rem/.95 var(--titulo); }
+
+.preguntas { display: grid; grid-template-columns: .7fr 1.3fr; gap: clamp(28px, 6vw, 100px); padding: clamp(64px, 9vw, 130px) var(--lado); }
+details { border-bottom: 2px solid #b5dad8; } summary { display: flex; justify-content: space-between; gap: 20px; padding: 19px 0; font-weight: 700; font-size: 1.18rem; cursor: pointer; list-style: none; } summary::-webkit-details-marker { display: none; }
+summary::after { content: '+'; font: 700 1.7rem/1 var(--texto); color: var(--capri); } details[open] summary::after { content: '−'; } details p { padding: 0 40px 22px 0; max-width: 64ch; }
+
+.cierre { display: grid; grid-template-columns: 1fr minmax(0, 1.25fr); gap: 28px clamp(20px, 3vw, 48px); align-items: center; padding: clamp(28px, 3vw, 44px) calc(var(--lado) / 2) clamp(28px, 3vw, 44px) var(--lado); background: var(--salvia); } .cierre h2 { font-size: clamp(2.8rem, 5.6vw, 5.4rem); } .cierre p { margin: 18px 0 28px; font-size: 1.2rem; }
+/* El fondo sale de la pared de la foto, y los bordes se funden con él */
+.cierre img { display: block; width: 100%; max-width: 780px; height: auto; justify-self: end; -webkit-mask: linear-gradient(90deg, transparent, #000 22%, #000 80%, transparent), linear-gradient(transparent, #000 16%, #000 80%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 22%, #000 80%, transparent) intersect, linear-gradient(transparent, #000 16%, #000 80%, transparent); }
+footer { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 60px; padding: 56px var(--lado) 40px; background: var(--petroleo); color: #d9eeec; --foco: var(--yema); } footer strong { font: 800 2rem/1 var(--titulo); color: #fff; } footer p { margin-top: 8px; } footer div a { display: block; width: fit-content; padding: 6px 0; } .legal { font-size: .9rem; max-width: 62ch; } .credito { align-self: end; }
+
+
+/* WhatsApp siempre a la vista; las partículas se dibujan en el canvas, detrás del botón */
+.flotante { position: fixed; right: 28px; bottom: 26px; z-index: 9; }
+.flotante canvas { position: fixed; right: 0; bottom: 0; width: min(100vw, 360px); height: min(100vh, 340px); pointer-events: none; -webkit-mask: linear-gradient(transparent, #000 60%); mask: linear-gradient(transparent, #000 60%); }
+.flotante .boton { position: relative; min-height: 60px; padding: 12px 28px 12px 22px; border-radius: 30px; font-size: 1.12rem; box-shadow: 0 0 0 3px #fff, 0 8px 22px rgb(5 47 50 / .35); } .flotante .wa { width: 1.6em; height: 1.6em; }
+footer { padding-bottom: 110px; }
+
+@media (max-width: 1240px) { .cabecera nav { display: none; } }
+@media (max-width: 860px) {
+  .cabecera { gap: 10px; } .marca strong { font-size: 1.4rem; } .marca small { font-size: .74rem; } .marca-essen { margin-left: 12px; padding-left: 12px; font-size: 2.4rem; }
+  .mesa { display: flex; flex-direction: column; height: auto; max-height: none; min-height: 0; }
+  .mesa-texto { display: contents; } .mesa-texto > * { margin-inline: var(--lado); }
+  h1 { order: 1; padding-top: 26px; font-size: clamp(2.7rem, 13vw, 4.4rem); } .contador { order: 2; margin-block: 18px; justify-content: space-between; } .contador output { font-size: 4.6rem; }
+  .mesa-dibujo { order: 3; aspect-ratio: 1 / .92; width: 100%; } .respuesta { order: 4; margin-top: 24px; min-height: 0; } .mesa .acciones { order: 5; margin-top: 18px; } .presenta { order: 6; padding-bottom: 34px; margin-top: 14px; }
+  .cierre { grid-template-columns: 1fr; padding: 48px 0 20px; } .cierre > div { padding-inline: var(--lado); } .cierre img { max-width: 600px; justify-self: center; }
+  .pedido, .fuegos, .receta, .preguntas, footer { grid-template-columns: 1fr; } .talonario { position: static; margin: 8px 4px 0 8px; } .comanda { padding: 30px 22px 24px; }
+  .perilla { width: 104px; height: 104px; } .perilla i { height: 36px; } .perillero { gap: 26px; }
+  .acciones .boton { flex: 1 1 auto; } .receta-cab { grid-template-columns: 1fr; } #plato { justify-self: center; width: 230px; }
+}
+@media (max-width: 440px) {
+  .mesa .acciones { margin-right: 92px; } /* deja libre el lugar del WhatsApp flotante */
+  .cabecera .boton { flex: none; width: 48px; height: 48px; padding: 0; } .cabecera .wa { width: 26px; height: 26px; margin: 0; }
+  .flotante { right: 16px; bottom: 16px; } .flotante .boton { width: 62px; height: 62px; padding: 0; border-radius: 50%; } .cabecera .boton span, .flotante .boton span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .flotante .wa { width: 34px; height: 34px; margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { animation: none !important; transition: none !important; } }
+@media (max-width: 350px) { .marca strong { font-size: 1.15rem; } .marca small { font-size: .64rem; } .marca-essen { margin-left: 9px; padding-left: 9px; font-size: 1.9rem; } }

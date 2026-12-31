@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Quitar esta línea cuando Ale apruebe el sitio -->
+<meta name="robots" content="noindex">
+<title>Alejandra Canales, emprendedora independiente Essen | Elegí tu cacerola</title>
+<meta name="description" content="Decime cuántos son en la mesa y te ayudo a elegir la cacerola Essen para tu casa. Alejandra Canales, emprendedora independiente. Envíos a todo el país.">
+<meta name="theme-color" content="#08474b">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="¿Cuántos son en la mesa?">
+<meta property="og:description" content="Alejandra Canales te ayuda a elegir la cacerola Essen para tu casa. Envíos a toda la Argentina.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230f8f92'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23ffc837'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Truculenta:opsz,wdth,wght@12..72,75..125,100..900&family=Asap:wght@400..700&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<script type="module" src="sitio.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Alejandra Canales","jobTitle":"Emprendedora independiente Essen","areaServed":"Argentina","sameAs":["https://www.instagram.com/ale_vende_essen/"]}
+</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+
+<header class="cabecera">
+  <a class="marca" href="#inicio"><span class="marca-nombre"><strong>Alejandra Canales</strong> <small>Emprendedora independiente</small></span> <b class="marca-essen">Essen</b></a>
+  <nav aria-label="Secciones">
+    <a href="#comanda">Armá tu pedido</a>
+    <a href="#medidas">Medidas y colores</a>
+    <a href="#fuegos">Los cuatro fuegos</a>
+    <a href="#preguntas">Preguntas</a>
+  </nav>
+  <a class="boton boton-chico" href="https://wa.me/5492964557025?text=Hola%20Ale%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20hacerte%20una%20consulta." target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.200-1.200l-.3-.2-3.100.8.8-3-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.500-.7-2.500-1.300-3.500-3-.3-.5.300-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.300-.8.8-1 1.900-.7 2.900.3 1.200 1.100 2.300 1.300 2.500.1.2 1.800 2.800 4.400 3.900 1.600.7 2.300.8 3.100.6.500-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.300-.2-.5-.3Z"/></svg><span>WhatsApp</span></a>
+</header>
+
+<main id="contenido">
+<section class="mesa" id="inicio">
+  <div class="mesa-texto">
+    <h1>¿Cuántos son en la mesa?</h1>
+    <div class="contador" role="group" aria-label="Cantidad de personas">
+      <button type="button" data-paso="-1" aria-label="Una persona menos">−</button>
+      <output id="cuantos" aria-live="polite">4</output>
+      <button type="button" data-paso="1" aria-label="Una persona más">+</button>
+    </div>
+    <div class="respuesta" aria-live="polite">
+      <h2 id="r-nombre">Cacerola de 24 cm</h2>
+      <p><span id="r-datos">4,5 litros, para 4 o 5.</span> <span id="r-nota">Es la más vendida de Essen, y la que más complementos acepta.</span></p>
+    </div>
+    <div class="acciones">
+      <button class="boton" type="button" id="consultar"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.200-1.200l-.3-.2-3.100.8.8-3-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.500-.7-2.500-1.300-3.500-3-.3-.5.300-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.300-.8.8-1 1.900-.7 2.900.3 1.200 1.100 2.300 1.300 2.500.1.2 1.800 2.800 4.400 3.900 1.600.7 2.300.8 3.100.6.500-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.300-.2-.5-.3Z"/></svg>Consultar precio</button>
+      <a class="enlace" href="#comanda">Contarle qué cocino</a>
+    </div>
+    <p class="presenta">Soy Ale. Te ayudo a elegir las ollas y los utensilios para tu cocina, y hago envíos a todo el país.</p>
+  </div>
+  <div class="mesa-dibujo"><svg id="mesa" role="group" viewBox="-45 -45 90 90" preserveAspectRatio="xMidYMid slice"></svg></div>
+</section>
+
+<section class="pedido" id="comanda">
+  <form class="pedido-form" id="form">
+    <h2>Contame qué cocinás y te armo la lista</h2>
+    <p class="bajada">Marcá lo que hacés seguido. La comanda se escribe sola y me la mandás por WhatsApp.</p>
+    <fieldset><legend>¿Qué sale de tu cocina?</legend><div class="opciones" id="cocciones"></div></fieldset>
+    <fieldset><legend>¿Con qué cocinás?</legend><div class="opciones">
+      <label><input type="radio" name="cocina" value="gas" checked><span>Gas</span></label>
+      <label><input type="radio" name="cocina" value="electrica"><span>Eléctrica</span></label>
+      <label><input type="radio" name="cocina" value="induccion"><span>Inducción</span></label>
+    </div></fieldset>
+    <label class="campo" for="lugar">¿A qué localidad va el envío? <small>Opcional</small><input id="lugar" name="lugar" type="text" autocomplete="address-level2" maxlength="60"></label>
+  </form>
+  <div class="talonario">
+    <div class="comanda">
+      <h3>Comanda <span id="c-mesa">Mesa para 4</span></h3>
+      <ul id="c-lista" aria-live="polite"></ul>
+      <p class="c-aviso" id="c-aviso" hidden></p>
+      <p class="c-pie" id="c-pie"></p>
+      <button class="boton boton-oscuro" type="button" id="mandar"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.200-1.200l-.3-.2-3.100.8.8-3-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.500-.7-2.500-1.300-3.500-3-.3-.5.300-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.300-.8.8-1 1.900-.7 2.900.3 1.200 1.100 2.300 1.300 2.500.1.2 1.800 2.800 4.400 3.900 1.600.7 2.300.8 3.100.6.500-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.300-.2-.5-.3Z"/></svg>Mandar la comanda por WhatsApp</button>
+    </div>
+  </div>
+</section>
+
+<section class="alacena" id="medidas">
+  <div class="alacena-cab">
+    <h2>Todas las medidas, al lado una de otra</h2>
+    <p>Dibujadas a escala. Elegí una línea y fijate en qué tamaños viene.</p>
+  </div>
+  <div class="colores" role="radiogroup" aria-label="Línea" id="colores"></div>
+  <p class="linea-nota" id="linea-nota" aria-live="polite"></p>
+  <div class="estante" tabindex="0" role="group" aria-label="Cacerolas a escala"><ul id="estante"></ul></div>
+  <p class="letra-chica">Líneas y medidas según el catálogo web de Essen, diciembre de 2026. Los colores del dibujo son aproximados. El stock te lo confirmo yo.</p>
+</section>
+
+<section class="fuegos" id="fuegos">
+  <div class="fuegos-texto">
+    <h2>Con una Essen, el horno puede quedar apagado</h2>
+    <p>La tapa cierra justo y el aluminio fundido reparte el calor, así que las tortas y los panes salen sobre la hornalla. El secreto es usar el fuego que corresponde. Girá la perilla.</p>
+    <div class="perillero">
+      <div class="perilla" id="perilla" aria-hidden="true"><i></i></div>
+      <div class="fuego-opciones" role="radiogroup" aria-label="Tipo de fuego" id="fuego-opciones"></div>
+    </div>
+  </div>
+  <div class="hornalla">
+    <svg id="hornalla" viewBox="-25 -27 50 31.5" aria-hidden="true"></svg>
+    <div aria-live="polite"><p id="f-como"></p><ul id="f-para"></ul></div>
+  </div>
+</section>
+
+<section class="receta" id="receta">
+  <div class="receta-cab">
+    <div>
+      <h2>Guiso de carne con papas</h2>
+      <p>El de siempre, para 4 personas. Entra justo en la cacerola de 24 cm y tarda unas dos horas, casi todo a fuego mínimo.</p>
+      <a class="enlace" href="https://www.instagram.com/ale_vende_essen/" target="_blank" rel="noopener">Ver más recetas en mi Instagram</a>
+    </div>
+    <svg id="plato" viewBox="-10.5 -11 24 22" aria-hidden="true"></svg>
+  </div>
+  <div class="receta-ingredientes">
+    <h3>Ingredientes</h3>
+    <ul>
+      <li>700 g de paleta o roast beef, en cubos</li>
+      <li>1 cebolla y 1 morrón, picados</li>
+      <li>2 dientes de ajo, picados</li>
+      <li>2 zanahorias, en rodajas</li>
+      <li>3 papas medianas, en cubos</li>
+      <li>300 g de calabaza, en cubos</li>
+      <li>1 lata de tomate triturado (400 g)</li>
+      <li>500 ml de caldo</li>
+      <li>1 taza de arvejas</li>
+      <li>Aceite, sal, pimentón y laurel</li>
+    </ul>
+  </div>
+  <div class="receta-pasos">
+    <h3>Preparación</h3>
+    <ol>
+      <li>Calentá la cacerola con un chorrito de aceite y dorá la carne a fuego máximo, en dos tandas.</li>
+      <li>Bajá a fuego medio, sumá la cebolla, el morrón y el ajo, y revolvé 5 minutos.</li>
+      <li>Agregá el tomate, el caldo, el pimentón y el laurel. Tapá y cociná 1 hora a fuego mínimo.</li>
+      <li>Sumá la zanahoria, la papa y la calabaza. Tapá y seguí 35 minutos, hasta que la carne esté tierna.</li>
+      <li>Echá las arvejas, cociná 5 minutos más y probá la sal. Dejalo reposar 10 minutos antes de servir.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="preguntas" id="preguntas">
+  <h2>Antes de comprar</h2>
+  <div>
+    <details open><summary>¿Hay cuotas o promociones?</summary><p>Sí, y cambian seguido según la tarjeta y la época. Escribime y te paso las que están vigentes ese día.</p></details>
+    <details><summary>¿Sirven para cocina a inducción?</summary><p>La mayoría no: son para gas y para cocinas eléctricas comunes. Para inducción hay una línea aparte, con base de acero magnético. Avisame antes de elegir.</p></details>
+    <details><summary>¿Se pueden meter en el horno?</summary><p>No. El calor del horno daña el esmalte y el antiadherente. Para tortas, panes y carnes se usa la función horno, sobre la hornalla y con la tapa puesta.</p></details>
+    <details><summary>¿Cómo se limpian?</summary><p>Con agua tibia o caliente, detergente y el lado suave de la esponja. Nada de virulana ni esponjas abrasivas. Si quedó algo muy pegado, dejá enfriar la pieza y usá agua caliente con un cepillo de plástico blando.</p></details>
+    <details><summary>La tapa quedó pegada, ¿qué hago?</summary><p>Se hizo vacío, es normal. Calentá la olla unos 30 segundos o girá la perilla de la tapa para que entre aire.</p></details>
+    <details><summary>¿Puedo entregar mi olla vieja?</summary><p>Essen tiene un plan canje: entregás una pieza de aluminio y te queda crédito para la próxima compra. Preguntame las condiciones de este momento.</p></details>
+    <details><summary>¿Cómo activo la garantía?</summary><p>Se registra en la <a href="https://www.essen.com.ar/registro-de-garantia/" target="_blank" rel="noopener">página de garantía de Essen</a>. Si te trabás con el formulario, te doy una mano.</p></details>
+  </div>
+</section>
+
+<section class="cierre">
+  <div>
+  <h2>¿Todavía dudás entre dos?</h2>
+  <p>Soy Ale. Contame cómo cocinás y te ayudo a decidir, sin compromiso.</p>
+  <a class="boton boton-oscuro" href="https://wa.me/5492964557025?text=Hola%20Ale%2C%20vi%20tu%20p%C3%A1gina%20y%20no%20s%C3%A9%20cu%C3%A1l%20elegir.%20%C2%BFMe%20ayud%C3%A1s%3F" target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.200-1.200l-.3-.2-3.100.8.8-3-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.500-.7-2.500-1.300-3.500-3-.3-.5.300-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.300-.8.8-1 1.900-.7 2.900.3 1.200 1.100 2.300 1.300 2.500.1.2 1.800 2.800 4.400 3.900 1.600.7 2.300.8 3.100.6.500-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.300-.2-.5-.3Z"/></svg>WhatsApp</a>
+  </div>
+  <img src="ale.webp" width="1303" height="1207" loading="lazy" decoding="async" alt="Alejandra Canales detrás de una mesada de madera, con ollas, sartenes y fuentes color turquesa.">
+</section>
+</main>
+
+<footer>
+  <div><strong>Alejandra Canales</strong><p>Emprendedora independiente Essen, código 384107.<br>Envíos a todo el país.</p></div>
+  <div><a href="https://wa.me/5492964557025?text=Hola%20Ale%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20hacerte%20una%20consulta." target="_blank" rel="noopener">WhatsApp +54 9 2964 55-7025</a><a href="https://www.instagram.com/ale_vende_essen/" target="_blank" rel="noopener">Instagram @ale_vende_essen</a><a href="https://www.essen.com.ar/catalogo/" target="_blank" rel="noopener">Catálogo oficial de Essen</a></div>
+  <p class="legal">Esta es la página de una emprendedora independiente, no el sitio oficial de Essen. Essen y los nombres de sus líneas son marcas de sus titulares. Las ilustraciones son propias y orientativas.</p>
+  <p class="credito">Desarrollado por <a href="https://disruptivo.site" target="_blank" rel="noopener">Disruptivo</a></p>
+</footer>
+
+<div class="flotante">
+  <canvas aria-hidden="true"></canvas>
+  <a class="boton" href="https://wa.me/5492964557025?text=Hola%20Ale%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20hacerte%20una%20consulta." target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.200-1.200l-.3-.2-3.100.8.8-3-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.500-.7-2.500-1.300-3.500-3-.3-.5.300-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.300-.8.8-1 1.900-.7 2.900.3 1.200 1.100 2.300 1.300 2.500.1.2 1.800 2.800 4.400 3.900 1.600.7 2.300.8 3.100.6.500-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.300-.2-.5-.3Z"/></svg><span>WhatsApp</span></a>
+</div>
+
+</body>
+</html>
