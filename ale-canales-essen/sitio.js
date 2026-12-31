@@ -136,3 +136,6 @@ actualizarMesa(); actualizarAlacena(); actualizarFuego();
   boton.addEventListener('pointerenter', e => { encima = e.pointerType === 'mouse'; energia = 1; });
   boton.addEventListener('pointerleave', () => { encima = false; });
 }
+
+// El año del copyright se actualiza solo
+document.querySelector('#anio').textContent = new Date().getFullYear();
